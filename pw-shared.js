@@ -27,10 +27,17 @@ window.PW = (function(){
     var v=card.querySelector('video');if(!v)return;
     if(current&&current!==card){current.classList.remove('playing');var cv=current.querySelector('video');cv.pause();}
     if(!v.src)v.src=v.dataset.src;
-    if(card.classList.contains('playing')){v.pause();card.classList.remove('playing');current=null;return}
+    if(card.classList.contains('playing')){v.pause();card.classList.remove('playing');current=null;release();return}
     stopOthers(v);v.muted=false;v.controls=false;v.play().catch(function(){v.muted=true;v.play()});card.classList.add('playing');current=card;
-    v.onended=function(){card.classList.remove('playing');current=null};
+    v.onended=function(){card.classList.remove('playing');current=null;release()};
   }
+  /* ONE video at a time, everywhere: a video the viewer chose (with sound) holds the floor; scroll loops wait */
+  var chosen=null;
+  document.addEventListener('play',function(e){var t=e.target;if(t.tagName!=='VIDEO')return;
+    if(!t.muted||(modal&&modal.contains(t))){chosen=t;document.querySelectorAll('video').forEach(function(o){if(o!==t)o.pause()});return}
+    if(chosen&&!chosen.paused&&chosen!==t){t.pause();return}
+    document.querySelectorAll('video').forEach(function(o){if(o!==t&&o.muted&&!o.paused)o.pause()});},true);
+  function release(){chosen=null;window.dispatchEvent(new Event('scroll'))}
   /* full-screen player with sound */
   var modal;
   function open(src,poster,title,link){
@@ -39,7 +46,7 @@ window.PW = (function(){
     var v=modal.querySelector('video');stopOthers(null);v.poster=poster||'';v.src=src;modal.querySelector('b').textContent=title;var a=modal.querySelector('a');a.href=link;a.textContent=link.indexOf('youtube')>0?'Watch on YouTube':'Watch on Instagram';
     modal.classList.toggle('wide',/jordan|x5/.test(src));modal.classList.add('on');document.documentElement.style.overflow='hidden';v.currentTime=0;v.play().catch(function(){});
   }
-  function close(){if(!modal)return;var v=modal.querySelector('video');v.pause();modal.classList.remove('on');document.documentElement.style.overflow=''}
+  function close(){if(!modal)return;var v=modal.querySelector('video');v.pause();modal.classList.remove('on');document.documentElement.style.overflow='';release();amb.forEach(function(a){io.unobserve(a);io.observe(a)})}
   /* ambient: muted loop that plays only while mostly in view; only ONE ambient at a time (the most visible) */
   var amb=[],ratios=new Map();
   function ambient(v){v.dataset.ambient='1';v.muted=true;v.loop=true;v.playsInline=true;amb.push(v);io.observe(v)}
