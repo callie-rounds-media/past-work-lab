@@ -40,3 +40,6 @@
 .pw-arrow svg{width:24px;height:24px}.pw-arrow:hover{background:rgba(255,255,255,.18)}.pw-prev:hover{transform:translateX(-3px)}.pw-next:hover{transform:translateX(3px)}
 .pw-mbar{justify-content:flex-end}
 @media(max-width:700px){.pw-mcount{white-space:nowrap}.pw-mbox{height:min(62vh,62svh);margin-top:-4vh}.pw-modal.wide .pw-mbox{width:92vw;margin-top:-10vh}.pw-mbar{justify-content:center}.pw-arrow{position:absolute;bottom:max(18px,3vh);width:52px;height:52px;margin:0}.pw-prev{left:calc(50% - 64px)}.pw-next{left:calc(50% + 12px)}.pw-mtop{padding:16px 18px}.pw-mt b{font-size:26px}}
+
+/* wide films keep their natural shape: no black bars */
+.pw-modal.wide .pw-mbox{height:auto!important;aspect-ratio:auto!important}.pw-modal.wide .pw-mbox video{aspect-ratio:auto!important;height:auto!important;max-height:76vh;width:100%;background:transparent}
