@@ -9,7 +9,7 @@ window.PW = (function(){
     {id:'DY2DdquhTQr',brand:'Fanatics Collect',place:'Everest, Nepal',views:'2.5M'},
     {id:'DYQCYeyBk_n',brand:'DJI Osmo Nano',place:'Boituva, Brazil',views:'2.2M'},
     {id:'Da71or-R6tS',brand:'DJI Osmo 360',place:'Los Angeles, California',views:'2.0M'},
-    {id:'DWip4RugQOh',brand:'DJI Osmo Nano',place:'Western Cape, South Africa',views:'1.8M'},
+    {id:'DWip4RugQOh',brand:'DJI Osmo Nano',place:'Western Cape, Africa',views:'1.8M'},
     {id:'DW9r57DEdpt',brand:'DJI Osmo Nano',place:"Chapman's Peak, South Africa",views:'1.7M'},
     {id:'DbLmXvlRmc3',brand:'DJI Osmo 360',place:'Búzios, Brazil',views:'1.1M'},
     {id:'DZtYmTTt-Zl',brand:'DJI Osmo 360',place:'Playa del Carmen, Mexico',views:'866K'},
