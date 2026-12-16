@@ -8,7 +8,7 @@ window.PW = (function(){
   var REELS=[
     {id:'DY2DdquhTQr',brand:'Fanatics Collect',place:'Everest, Nepal',views:'2.5M'},
     {id:'DYQCYeyBk_n',brand:'DJI Osmo Nano',place:'The Bahamas',views:'2.2M'},
-    {id:'Da71or-R6tS',brand:'DJI Osmo 360',place:'Los Angeles, California',views:'2.0M'},
+    {id:'Da71or-R6tS',brand:'DJI Osmo 360',place:'Boituva, Brazil',views:'2.0M'},
     {id:'DWip4RugQOh',brand:'DJI Osmo Nano',place:'Western Cape, Africa',views:'1.8M'},
     {id:'DW9r57DEdpt',brand:'DJI Osmo Nano',place:"Chapman's Peak, South Africa",views:'1.7M'},
     {id:'DbLmXvlRmc3',brand:'DJI Osmo 360',place:'Búzios, Brazil',views:'1.1M'},
@@ -62,7 +62,7 @@ window.PW = (function(){
       document.body.appendChild(modal);
       modal.querySelector('.pw-mbg').onclick=close;modal.querySelector('.pw-mclose').onclick=close;modal.querySelector('.pw-prev').onclick=function(){step(-1)};modal.querySelector('.pw-next').onclick=function(){step(1)};
       document.addEventListener('keydown',function(e){if(!modal.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});}
-    stopOthers(null);list=items();var i=list.findIndex(function(x){return x.src===src});
+    stopOthers(null);var film=/jordan|x5/.test(src);list=items().filter(function(x){return film?x.src===src:!/jordan|x5/.test(x.src)});var i=list.findIndex(function(x){return x.src===src});modal.classList.toggle('single',list.length<2);
     if(i<0){list.push({src:src,big:title,small:'',link:link||''});i=list.length-1}
     modal.classList.add('on');document.documentElement.style.overflow='hidden';show(i);
   }

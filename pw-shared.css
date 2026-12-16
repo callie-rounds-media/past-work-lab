@@ -43,3 +43,5 @@
 
 /* wide films keep their natural shape: no black bars */
 .pw-modal.wide .pw-mbox{height:auto!important;aspect-ratio:auto!important}.pw-modal.wide .pw-mbox video{aspect-ratio:auto!important;height:auto!important;max-height:76vh;width:100%;background:transparent}
+
+.pw-modal.single .pw-arrow,.pw-modal.single .pw-mcount{display:none}
