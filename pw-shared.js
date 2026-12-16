@@ -15,7 +15,7 @@ window.PW = (function(){
     {id:'DZtYmTTt-Zl',brand:'DJI Osmo 360',place:'Playa del Carmen, Mexico',views:'866K'},
     {id:'DPeMnV5im21',brand:'Alpacas of Montana',place:'Canadian Rockies',views:'765K'},
     {id:'DJ9ZCEatFf_',brand:'Insta360 X5',place:'Cape Town, South Africa',views:'444K'},
-    {id:'DJHgYgyq8-f',brand:'Insta360 X5',place:'French Alps',views:'417K'},
+    {id:'DJHgYgyq8-f',brand:'Insta360 X5',place:'Tignes, France',views:'417K'},
     {id:'Dg0foZJN0ew',brand:'Roamless eSIM',place:'Cape Town, South Africa',views:'New'}
   ];
   var M='media/';
